@@ -4,82 +4,96 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
-    <title>CampusOS</title>
-    <meta name="description" content="Academic operations · Simulated ledger" />
+    <title>CampusOS · Student register</title>
+    <meta
+      name="description"
+      content="A school register that runs in your browser: mark attendance by week, follow simulated fees and archive records without losing history."
+    />
+    <meta property="og:title" content="CampusOS · Student register" />
+    <meta
+      property="og:description"
+      content="Mark attendance by week, follow simulated fees and archive records without losing history."
+    />
+    <meta
+      property="og:image"
+      content="https://ghaaani.github.io/campus-os/preview.webp"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="mark.svg" />
+    <link
+      rel="preload"
+      href="fonts/ibm-plex-sans-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="app.css" />
   </head>
   <body>
-    <header>
-      <nav>
-        <div class="brand">
-          <svg aria-hidden="true" viewBox="0 0 40 40">
-            <rect width="40" height="40" rx="12" fill="var(--accent)" />
-            <g
-              stroke="var(--contrast,#fff)"
-              fill="none"
-              stroke-width="2.6"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M7 16L20 9L33 16ZM9 30H31M12 20V26M20 20V26M28 20V26" />
-            </g>
-          </svg>
-          CampusOS
-        </div>
-        <div class="actions">
-          <span class="badge">Sandbox</span
-          ><a href="https://github.com/Ghaaani/campus-os">GitHub ↗</a>
-        </div>
-      </nav>
-    </header>
-    <main>
-      <div class="hero row">
-        <div>
-          <div class="eyebrow">Administration / Academic year 2026–27</div>
-          <h1>Student register</h1>
-        </div>
-        <div class="actions">
-          <button id="csv">↓ Export CSV</button
-          ><button class="primary" id="new">＋ Enroll</button>
-        </div>
+    <a class="skip" href="#register">Skip to the register</a>
+    <header class="top">
+      <div class="brand">
+        <img src="mark.svg" width="30" height="30" alt="" />CampusOS
       </div>
-      <form id="add" class="card" hidden>
-        <h2>Enroll a fictional student</h2>
-        <p>CampusOS assigns a new demo ID automatically.</p>
-        <label
-          >Program
-          <select id="program" class="full">
-            <option>Design</option>
-            <option>Software</option>
-          </select></label
-        ><label
-          >Fee in whole MAD<input
-            type="number"
-            min="1"
-            max="100000"
-            value="2500"
-            required
-            id="fee" /></label
-        ><button class="primary">Create record</button>
-      </form>
-      <section class="kpi" aria-label="Filtered totals">
-        <div class="card">
-          <div><small id="status"></small><b id="number"></b></div>
-          <div class="icon">◎</div>
+      <span class="year">Academic year 2026–27</span>
+      <div class="actions">
+        <a class="quiet" href="https://github.com/Ghaaani/campus-os">GitHub</a>
+        <button id="csv">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M10 3v9m-4-4 4 4 4-4M4 16.5h12" /></svg
+          ><span>Export CSV</span>
+        </button>
+        <button class="primary" id="new">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M10 4v12M4 10h12" /></svg
+          ><span>Enroll<i> student</i></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <div class="head">
+        <div>
+          <h1>Student register</h1>
+          <div class="day">
+            <button id="prev" class="icon" aria-label="Previous day">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M12 5l-5 5 5 5" />
+              </svg></button
+            ><label class="date"
+              ><span id="dayname"></span
+              ><input
+                type="date"
+                required
+                id="date"
+                aria-label="Attendance date" /></label
+            ><button id="following" class="icon" aria-label="Next day">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M8 5l5 5-5 5" />
+              </svg>
+            </button>
+          </div>
         </div>
-        <div class="card">
-          <div><small>Present + late</small><b id="rate"></b></div>
-          <div class="ring" id="ring"></div>
-        </div>
-        <div class="card">
-          <div><small>Due · MAD</small><b id="due" class="amt"></b></div>
-          <div class="icon">↗</div>
-        </div>
-      </section>
-      <div class="grid">
-        <div class="card" id="register">
-          <div class="row mb">
-            <div class="actions">
+        <dl class="totals" aria-label="Totals for this selection">
+          <div>
+            <dt id="status"></dt>
+            <dd id="number"></dd>
+          </div>
+          <div>
+            <dt>Attending</dt>
+            <dd id="rate"></dd>
+          </div>
+          <div>
+            <dt>Outstanding, MAD</dt>
+            <dd id="due"></dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="desk">
+        <section class="book" id="register" aria-label="Register">
+          <div class="bar">
+            <div class="filters">
               <select aria-label="Program" id="cohort">
                 <option value="">All programs</option>
                 <option>Design</option>
@@ -89,45 +103,71 @@
                 <option value="archive">Archived</option>
               </select>
             </div>
-            <input
-              type="date"
-              required
-              aria-label="Attendance date"
-              id="date"
-            />
-          </div>
-          <div class="row">
-            <small id="summary"></small>
-            <div class="actions">
+            <span id="summary" role="status"></span>
+            <div class="bulk">
               <button id="undo" hidden>Undo bulk</button
-              ><button id="all">Fill unmarked</button>
+              ><button id="all">Mark the rest present</button>
             </div>
           </div>
-          <div class="line">
-            <small>Student / Program</small><small>Attendance</small
-            ><small>Due (MAD)</small>
-          </div>
-          <div id="list"></div>
-          <small class="block mt"
-            >Select an ID to review its record. Fill unmarked sets blank entries
-            to Present.</small
-          >
-        </div>
-        <aside id="detail" class="card"></aside>
-      </div>
-      <div class="row mt">
-        <small id="store"
-          >Fictional data only · Changes stay in this browser</small
-        ><button id="reset">Reset sandbox</button>
+          <table>
+            <thead id="days"></thead>
+            <tbody id="list"></tbody>
+            <tfoot id="foot"></tfoot>
+          </table>
+          <p class="keys">
+            <kbd>P</kbd> present <kbd>L</kbd> late <kbd>A</kbd> absent
+            <kbd>↑</kbd><kbd>↓</kbd> move between students
+          </p>
+        </section>
+        <aside id="detail" aria-label="Student record" tabindex="-1"></aside>
       </div>
     </main>
+
     <footer>
-      <span>Academic operations · Simulated ledger</span
-      ><a href="https://github.com/Ghaaani/campus-os/blob/main/README.fr.md"
-        >Guide en français ↗</a
+      <span id="store">Fictional data. Changes stay in this browser.</span>
+      <span
+        ><a href="https://github.com/Ghaaani/campus-os/blob/main/README.fr.md"
+          >Guide en français</a
+        ><button id="reset" class="quiet">Reset sandbox</button></span
       >
     </footer>
-    <div hidden id="toast" role="status"></div>
+
+    <dialog id="enroll" aria-labelledby="enrollTitle">
+      <form id="add">
+        <h2 id="enrollTitle">Enroll a student</h2>
+        <p>
+          CampusOS gives the record an anonymous ID. Use fictional data only.
+        </p>
+        <label
+          >Program<select id="program">
+            <option>Design</option>
+            <option>Software</option>
+          </select></label
+        ><label
+          >Yearly fee, in whole MAD<input
+            type="number"
+            inputmode="numeric"
+            min="1"
+            max="100000"
+            step="1"
+            value="2500"
+            required
+            id="fee"
+        /></label>
+        <div class="end">
+          <button type="button" id="cancel">Cancel</button
+          ><button type="submit" class="primary">Create record</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <noscript
+      ><p class="noscript">
+        CampusOS keeps the register in your browser, so it needs JavaScript.
+        Turn it on, or read the
+        <a href="https://github.com/Ghaaani/campus-os">guide on GitHub</a>.
+      </p></noscript
+    >
     <script type="module" src="app.js"></script>
   </body>
 </html>
