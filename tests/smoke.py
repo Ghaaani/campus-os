@@ -29,28 +29,35 @@ with sync_playwright() as pw:
     before = text("#due")
     click("#all")
     assert text("#rate") == "86%"
-    assert page.input_value('[data-mark="ST-104"]') == "Absent"
+    absent = page.locator('[data-mark="ST-104"][data-value="Absent"]')
+    assert absent.get_attribute("aria-pressed") == "true"
     click("#undo")
     assert text("#rate") == "57%"
     page.fill("#amount", "1200")
     click("#payment button")
-    assert text("#due") == before
+    assert text("#due") == before and "1 to" in text("#problem")
     page.fill("#amount", "500")
     click("#payment button")
     assert text("#due") != before
     click("#toggle")
     assert text("#number") == "6"
     page.select_option("#archive", value="archive")
-    assert "500 MAD outstanding" in text("#detail")
+    click('[data-student="ST-101"]')
+    assert "500 MAD outstanding" in text("#detail .owe")
     click("#toggle")
     page.select_option("#archive", value="active")
     click('[data-student="ST-101"]')
     click("#reverse")
     assert text("#due") == before
+    page.focus('[data-student="ST-101"]')
+    page.keyboard.press("l")
+    late = page.locator('[data-mark="ST-101"][data-value="Late"]')
+    assert late.get_attribute("aria-pressed") == "true"
     page.fill("#date", "2026-12-16")
+    page.dispatch_event("#date", "change")
     assert text("#rate") == "0%"
     click("#new")
-    click("#add button")
+    click("#add [type=submit]")
     assert "ST-109" in text("#detail")
     page.reload()
     assert text("#number") == "8"

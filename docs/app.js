@@ -158,8 +158,8 @@ function restore(list) {
 /* ---------- drawing ---------- */
 const tag = (m) =>
   m === BLANK
-    ? '<span class="dot" title="Unmarked"><i>Unmarked</i></span>'
-    : `<span class="tag ${m.toLowerCase()}" title="${m}">${letter(m)}<i>${m.slice(1)}</i></span>`;
+    ? '<span class="dot" role="img" aria-label="Unmarked"></span>'
+    : `<span class="tag ${m.toLowerCase()}" role="img" aria-label="${m}" title="${m}">${letter(m)}</span>`;
 
 function render() {
   const back = document.activeElement?.dataset?.focus;
@@ -252,7 +252,7 @@ function detail(r) {
   const marked = Object.keys(r.attendance)
     .filter((d) => d <= day() && mark(r, d) !== BLANK)
     .sort()
-    .slice(-10);
+    .slice(-7);
   const seen = marked.filter((d) => attends(r, d)).length;
   const share = r.fee ? Math.min(100, (paid(r) * 100) / r.fee) : 100;
   box.innerHTML = `

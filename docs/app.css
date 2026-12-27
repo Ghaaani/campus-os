@@ -464,14 +464,6 @@ main {
   font-size: 13px;
   font-weight: 600;
 }
-.tag i,
-.dot i {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
 .dot::before {
   content: "";
   width: 5px;
@@ -554,18 +546,15 @@ kbd {
   place-items: center;
   min-width: 21px;
   height: 21px;
-  margin: 0 2px 0 8px;
+  margin-right: 3px;
   border: 1px solid var(--rule-strong);
   border-bottom-width: 2px;
   border-radius: 4px;
   font: 500 12px "Plex Mono", monospace;
   color: var(--ink);
 }
-kbd:first-child {
-  margin-left: 0;
-}
-kbd + kbd {
-  margin-left: 0;
+.keys span {
+  margin-right: 14px;
 }
 
 /* one student's record */
@@ -597,16 +586,15 @@ kbd + kbd {
 }
 .trail {
   list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 6px;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  max-width: 340px;
   margin-top: 12px;
 }
 .trail li {
   display: grid;
   justify-items: center;
   gap: 3px;
-  width: 42px;
 }
 .trail .present {
   background: var(--present-bg);
