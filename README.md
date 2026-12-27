@@ -4,13 +4,13 @@
 
 A school register for taking attendance, reviewing simulated fees and managing student status. Try it with seven active records and one archived record. All are fictional.
 
-![CampusOS — desktop preview](preview.webp)
+![CampusOS — desktop preview](docs/preview.webp)
 
 ## Try it in a minute
 
-1. Start on 15 December 2026. Choose **Fill unmarked**. Attendance changes from 57% to 86% and the existing absence stays intact. Choose **Undo bulk** before editing another mark or changing filters.
-2. Open **ST-101**, simulate a credit of 500 MAD, then archive the record. Switch to **Archived** and reactivate it. The credit is preserved.
-3. Change the date, filter by program and select **Enroll** to create a new anonymous ID.
+1. Start on 15 December 2026. Choose **Mark the rest present**. Attendance changes from 57% to 86% and the existing absence stays intact. Choose **Undo** before editing another mark or changing filters. You can also call the roll from the keyboard with P, L, A and the arrow keys. Pressing the same mark again clears it.
+2. Open **ST-101** to see the last seven marked days, simulate a credit of 500 MAD, then archive the record. Switch to **Archived** and reactivate it. The credit is preserved.
+3. Move between days, filter by program and select **Enroll student** to create a new anonymous ID.
 4. **Export CSV** saves the current selection with the date, status, attendance mark and balances.
 
 ## How it works
@@ -18,7 +18,7 @@ A school register for taking attendance, reviewing simulated fees and managing s
 ### Register rules
 
 - The roster assigns a stable incremental ID to a fictional student. Archiving toggles membership of the active list. Reactivation retains past marks and credits.
-- The selected date indexes attendance. The percentage counts Present and Late over the entire filtered group, including unmarked records in the denominator. Bulk fill touches only unmarked records. Undo is limited to the current bulk operation.
+- The selected date indexes attendance. The percentage counts Present and Late over the entire filtered group, including unmarked records in the denominator. **Mark the rest present** touches only unmarked records. Undo is limited to the current bulk operation.
 - Outstanding balance is the original fee minus opening credit and simulated entries. Amounts are positive whole dirhams capped at the remaining balance. Undo removes the last simulation for that student. Balances reflect all entries, even if a different attendance date is selected.
 - State uses localStorage key `campus.register.1`. **Reset sandbox** restores the example roster. CSV exports use plain numbers in MAD.
 

@@ -4,13 +4,13 @@
 
 Un registre scolaire pour saisir les présences, consulter les frais simulés et gérer le statut des étudiants. Le jeu d’essai contient sept dossiers actifs et un dossier archivé, tous fictifs.
 
-![CampusOS — aperçu sur ordinateur](preview.webp)
+![CampusOS — aperçu sur ordinateur](docs/preview.webp)
 
 ## Prise en main rapide
 
-1. Au 15 décembre 2026, cliquez sur **Fill unmarked**. Le taux de présence passe de 57 % à 86 % sans modifier l’absence existante. **Undo bulk** annule la saisie avant tout changement de filtre ou de présence.
-2. Sélectionnez **ST-101**, simulez un versement de 500 MAD puis archivez le dossier. Affichez **Archived** et réactivez-le. Le versement reste enregistré.
-3. Changez de date, filtrez par filière et sélectionnez **Enroll** pour créer un identifiant anonyme.
+1. Au 15 décembre 2026, cliquez sur **Mark the rest present**. Le taux de présence passe de 57 % à 86 % sans modifier l’absence existante. **Undo** annule la saisie avant tout changement de filtre ou de présence. L’appel se fait aussi au clavier avec P, L, A et les flèches. Un second appui sur la même marque l’efface.
+2. Sélectionnez **ST-101** pour voir ses sept derniers jours renseignés, simulez un versement de 500 MAD puis archivez le dossier. Affichez **Archived** et réactivez-le. Le versement reste enregistré.
+3. Changez de date, filtrez par filière et sélectionnez **Enroll student** pour créer un identifiant anonyme.
 4. **Export CSV** enregistre la sélection avec la date, le statut, la présence et les soldes.
 
 ## Fonctionnement
