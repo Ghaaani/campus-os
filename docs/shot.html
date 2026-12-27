@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><title>shot</title><style>body{margin:0;background:#fff;overflow:hidden}iframe{border:0;transform-origin:0 0;position:absolute;left:0;top:0}</style><script>
+const q=new URLSearchParams(location.search),f=document.createElement('iframe'),k=+q.get('k')||2;
+f.src=q.get('u');f.style.width=q.get('w')+'px';f.style.height=q.get('h')+'px';
+const at=()=>{const[x,y]=(location.hash.slice(1)||'0,0').split(',').map(Number);f.style.transform=`translate(${-x}px,${-y}px) scale(${k})`};
+f.onload=()=>{const s=f.contentDocument.createElement('style');s.textContent='html{scrollbar-width:none}';f.contentDocument.head.append(s)};
+addEventListener('hashchange',at);at();document.body?document.body.append(f):addEventListener('DOMContentLoaded',()=>document.body.append(f));
+</script>
