@@ -7,5 +7,5 @@ for(const step of steps){const i=step.indexOf(':'),how=step.slice(0,i),what=step
 if(how==='wait')await wait(+what);else if(how==='scroll')v.scrollTo(0,+what);else if(how==='click')d.querySelector(what).click();
 else if(how==='set'){const j=what.indexOf('~'),e=d.querySelector(what.slice(0,j));e.value=what.slice(j+1);for(const t of['input','change'])e.dispatchEvent(new v.Event(t,{bubbles:true}))}await wait(150)}
 d.activeElement?.blur?.();if(!--left)document.title='ready'}
-addEventListener('DOMContentLoaded',()=>{const all=q.getAll('p');left=all.length;all.forEach((p,i)=>{const[u,does]=p.split('@@'),f=document.createElement('iframe');f.style.cssText=`width:390px;height:844px;left:${i*390*k}px;transform:scale(${k})`;f.src=u;f.onload=()=>run(f,(does||'').split('|').filter(Boolean));document.body.append(f)})});
+addEventListener('DOMContentLoaded',()=>{const all=q.getAll('p');left=all.length;all.forEach((p,i)=>{const[u,does]=p.split('@@'),f=document.createElement('iframe');f.style.cssText=`width:390px;height:844px;left:${i*390*k}px;transform:scale(${k})`;f.src=u;f.onload=()=>run(f,(does||'').split('|').filter(Boolean));f.setAttribute('aria-hidden','true');document.body.append(f)})});
 </script>

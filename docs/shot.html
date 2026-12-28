@@ -10,5 +10,5 @@ if(how==='wait')await wait(+what);else if(how==='scroll')v.scrollTo(0,+what);els
 else if(how==='set'){const j=what.indexOf('~'),e=d.querySelector(what.slice(0,j));e.value=what.slice(j+1);for(const t of['input','change'])e.dispatchEvent(new v.Event(t,{bubbles:true}))}
 await wait(120)}
 if(!q.has('focus'))d.activeElement?.blur?.();document.title='ready'};
-addEventListener('DOMContentLoaded',()=>{f.src=q.get('u');document.body.append(f)});
+addEventListener('DOMContentLoaded',()=>{f.src=q.get('u');f.setAttribute('aria-hidden','true');document.body.append(f)});
 </script>
