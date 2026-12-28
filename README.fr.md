@@ -6,12 +6,22 @@ Un registre scolaire pour saisir les présences, consulter les frais simulés et
 
 ![CampusOS — aperçu sur ordinateur](docs/preview.webp)
 
+## Réalisé avec
+
+- **Langages :** HTML, CSS et JavaScript pour l’application, Python pour le test navigateur
+- **Dans le navigateur :** modules ES, `localStorage`, `<dialog>` natif, Web Audio, presse-papiers, SVG et export CSV
+- **Tests et hébergement :** Playwright et GitHub Pages
+- **Compétences :** design d’interface, accès au clavier, mise en page adaptative, règles de gestion avec annulation
+
+Sans framework ni compilation.
+
 ## Prise en main rapide
 
 1. Au 15 décembre 2026, cliquez sur **Mark the rest present**. Le taux de présence passe de 57 % à 86 % sans modifier l’absence existante. **Undo** annule la saisie avant tout changement de filtre ou de présence. L’appel se fait aussi au clavier avec P, L, A et les flèches. Un second appui sur la même marque l’efface.
 2. Sélectionnez **ST-101** pour voir ses sept derniers jours renseignés, simulez un versement de 500 MAD puis archivez le dossier. Affichez **Archived** et réactivez-le. Le versement reste enregistré.
-3. Changez de date, filtrez par filière et sélectionnez **Enroll student** pour créer un identifiant anonyme.
-4. **Export CSV** enregistre la sélection avec la date, le statut, la présence et les soldes.
+3. **Call the roll** fait l’appel un étudiant à la fois avec P, L ou A. Chaque marque se pose comme un tampon, et la fin donne une note à copier pour l’administration. **Undo this roll** annule tout l’appel.
+4. Changez de date, filtrez par filière et sélectionnez **Enroll student** pour créer un identifiant anonyme.
+5. **Export CSV** enregistre la sélection avec la date, le statut, la présence et les soldes.
 
 ## Fonctionnement
 

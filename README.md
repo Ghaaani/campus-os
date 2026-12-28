@@ -6,12 +6,22 @@ A school register for taking attendance, reviewing simulated fees and managing s
 
 ![CampusOS — desktop preview](docs/preview.webp)
 
+## Built with
+
+- **Languages:** HTML, CSS and JavaScript for the app, Python for the browser test
+- **In the browser:** ES modules, `localStorage`, the native `<dialog>`, Web Audio, Clipboard, SVG and CSV export
+- **Testing and hosting:** Playwright and GitHub Pages
+- **Skills shown:** interface design, keyboard access, responsive layout, data rules with undo
+
+No framework and no build step.
+
 ## Try it in a minute
 
 1. Start on 15 December 2026. Choose **Mark the rest present**. Attendance changes from 57% to 86% and the existing absence stays intact. Choose **Undo** before editing another mark or changing filters. You can also call the roll from the keyboard with P, L, A and the arrow keys. Pressing the same mark again clears it.
 2. Open **ST-101** to see the last seven marked days, simulate a credit of 500 MAD, then archive the record. Switch to **Archived** and reactivate it. The credit is preserved.
-3. Move between days, filter by program and select **Enroll student** to create a new anonymous ID.
-4. **Export CSV** saves the current selection with the date, status, attendance mark and balances.
+3. Choose **Call the roll** to mark one student at a time with P, L or A. Each mark lands as a stamp, and the end gives a note for the office that you can copy. **Undo this roll** puts every mark back.
+4. Move between days, filter by program and select **Enroll student** to create a new anonymous ID.
+5. **Export CSV** saves the current selection with the date, status, attendance mark and balances.
 
 ## How it works
 
