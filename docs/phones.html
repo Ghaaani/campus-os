@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf-8><title>phones</title><style>body{margin:0;background:#fff;overflow:hidden}iframe{border:0;transform-origin:0 0;position:absolute;top:0}</style><script>
+const q=new URLSearchParams(location.search),k=+q.get('k')||1.17;if(q.has('clear'))localStorage.clear();
+addEventListener('DOMContentLoaded',()=>q.get('u').split(',').forEach((u,i)=>{const f=document.createElement('iframe');f.style.cssText=`width:390px;height:844px;left:${i*390*k}px;transform:scale(${k})`;f.src=u;f.onload=()=>{const d=f.contentDocument,s=d.createElement('style');s.textContent='*{scrollbar-width:none!important}';d.head.append(s)};document.body.append(f)}));
+</script>
