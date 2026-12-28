@@ -1,7 +1,14 @@
 <!doctype html><meta charset=utf-8><title>shot</title><style>body{margin:0;background:#fff;overflow:hidden}iframe{border:0;transform-origin:0 0;position:absolute;left:0;top:0}</style><script>
-const q=new URLSearchParams(location.search),f=document.createElement('iframe'),k=+q.get('k')||2;
-f.src=q.get('u');f.style.width=q.get('w')+'px';f.style.height=q.get('h')+'px';
-const at=()=>{const[x,y]=(location.hash.slice(1)||'0,0').split(',').map(Number);f.style.transform=`translate(${-x}px,${-y}px) scale(${k})`};
-f.onload=()=>{const s=f.contentDocument.createElement('style');s.textContent='html{scrollbar-width:none}';f.contentDocument.head.append(s)};
-addEventListener('hashchange',at);at();document.body?document.body.append(f):addEventListener('DOMContentLoaded',()=>document.body.append(f));
+const q=new URLSearchParams(location.search),k=+q.get('k')||2,w=+q.get('w')||390,h=+q.get('h')||844,f=document.createElement('iframe');
+if(q.has('clear'))localStorage.clear();
+if(q.has('set'))for(const[a,b]of Object.entries(JSON.parse(q.get('set'))))localStorage.setItem(a,typeof b==='string'?b:JSON.stringify(b));
+f.style.width=w+'px';f.style.height=h+'px';f.style.transform=q.has('turn')?`translate(${h*k}px,0) rotate(90deg) scale(${k})`:`scale(${k})`;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+f.onload=async()=>{f.onload=null;const d=f.contentDocument,v=f.contentWindow,s=d.createElement('style');s.textContent='*{scrollbar-width:none!important;caret-color:transparent!important}';d.head.append(s);await wait(+q.get('first')||900);
+for(const step of(q.get('do')||'').split('|').filter(Boolean)){const i=step.indexOf(':'),how=step.slice(0,i),what=step.slice(i+1);
+if(how==='wait')await wait(+what);else if(how==='scroll')v.scrollTo(0,+what);else if(how==='click')d.querySelector(what).click();
+else if(how==='set'){const j=what.indexOf('~'),e=d.querySelector(what.slice(0,j));e.value=what.slice(j+1);for(const t of['input','change'])e.dispatchEvent(new v.Event(t,{bubbles:true}))}
+await wait(120)}
+if(!q.has('focus'))d.activeElement?.blur?.();document.title='ready'};
+addEventListener('DOMContentLoaded',()=>{f.src=q.get('u');document.body.append(f)});
 </script>
