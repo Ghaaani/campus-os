@@ -7,7 +7,7 @@
     <title>CampusOS · Student register</title>
     <meta
       name="description"
-      content="A school register that runs in your browser: mark attendance by week, follow simulated fees and archive records without losing history."
+      content="A school register that runs in your browser: call the roll, follow simulated fees and archive records without losing history."
     />
     <meta property="og:title" content="CampusOS · Student register" />
     <meta
@@ -43,7 +43,7 @@
             <path d="M10 3v9m-4-4 4 4 4-4M4 16.5h12" /></svg
           ><span>Export CSV</span>
         </button>
-        <button class="primary" id="new">
+        <button id="new">
           <svg viewBox="0 0 20 20" aria-hidden="true">
             <path d="M10 4v12M4 10h12" /></svg
           ><span>Enroll<i> student</i></span>
@@ -106,7 +106,8 @@
             <span id="summary" role="status"></span>
             <div class="bulk">
               <button id="undo" hidden>Undo bulk</button
-              ><button id="all">Mark the rest present</button>
+              ><button id="all">Mark the rest present</button
+              ><button id="call" class="primary">Call the roll</button>
             </div>
           </div>
           <table>
@@ -160,6 +161,24 @@
           ><button type="submit" class="primary">Create record</button>
         </div>
       </form>
+    </dialog>
+    <dialog id="roll" aria-labelledby="rollTitle">
+      <div class="rolltop">
+        <h2 id="rollTitle"></h2>
+        <button id="sound" class="quiet" aria-pressed="false">Sound off</button
+        ><button id="stop" class="icon" aria-label="Close the roll call">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M5 5l10 10M15 5 5 15" />
+          </svg>
+        </button>
+      </div>
+      <div id="card"></div>
+      <div class="big" id="big" role="group" aria-label="Attendance">
+        <button data-roll="P" class="present"><b>P</b>Present</button
+        ><button data-roll="L" class="late"><b>L</b>Late</button
+        ><button data-roll="A" class="absent"><b>A</b>Absent</button>
+      </div>
+      <ol id="line" aria-label="Students in this roll"></ol>
     </dialog>
     <div id="toast" role="status" hidden></div>
     <noscript

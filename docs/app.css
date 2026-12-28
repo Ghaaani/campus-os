@@ -166,7 +166,7 @@ select {
   border-color: var(--accent);
   color: #fff;
 }
-.primary i {
+#new i {
   font-style: normal;
 }
 @media (hover: hover) {
@@ -380,7 +380,9 @@ main {
   width: 15%;
   text-align: right;
   padding-right: 24px;
-  font: 500 14px "Plex Mono", monospace;
+  font:
+    500 14px "Plex Mono",
+    monospace;
 }
 .book .now {
   width: 21%;
@@ -395,7 +397,9 @@ main {
   color: var(--soft);
 }
 .book thead th.sum {
-  font: 400 13px "Plex", sans-serif;
+  font:
+    400 13px "Plex",
+    sans-serif;
 }
 .book thead button {
   border: 0;
@@ -431,7 +435,9 @@ main {
   background: none;
 }
 .who b {
-  font: 500 15px "Plex Mono", monospace;
+  font:
+    500 15px "Plex Mono",
+    monospace;
 }
 .who span {
   font-size: 14px;
@@ -451,7 +457,9 @@ main {
   background: #0d5cab;
 }
 .settled {
-  font: 500 14px "Plex", sans-serif;
+  font:
+    500 14px "Plex",
+    sans-serif;
   color: var(--present);
 }
 .tag,
@@ -550,7 +558,9 @@ kbd {
   border: 1px solid var(--rule-strong);
   border-bottom-width: 2px;
   border-radius: 4px;
-  font: 500 12px "Plex Mono", monospace;
+  font:
+    500 12px "Plex Mono",
+    monospace;
   color: var(--ink);
 }
 .keys span {
@@ -572,7 +582,9 @@ kbd {
   gap: 12px;
 }
 .name h2 {
-  font: 500 24px/1.2 "Plex Mono", monospace;
+  font:
+    500 24px/1.2 "Plex Mono",
+    monospace;
 }
 .name p,
 #detail section p {
@@ -638,7 +650,9 @@ kbd {
 }
 .ledger td {
   text-align: right;
-  font: 500 14px "Plex Mono", monospace;
+  font:
+    500 14px "Plex Mono",
+    monospace;
 }
 .ledger tr {
   border-top: 1px solid var(--rule);
@@ -785,6 +799,240 @@ dialog select {
   padding: 20px var(--gutter);
 }
 
+/* roll call: one card, three big stamps */
+#roll {
+  width: min(560px, calc(100vw - 24px));
+  padding: 0;
+  overflow: hidden;
+}
+#roll[open] {
+  display: grid;
+}
+.rolltop {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 12px 10px 12px 24px;
+  border-bottom: 1px solid var(--rule);
+}
+.rolltop h2 {
+  flex: 1;
+  font-size: 17px;
+}
+.rolltop button {
+  min-height: 44px;
+}
+.rolltop .icon {
+  width: 44px;
+}
+/* the card is a slip from the register: ruled, with the double red margin */
+#card,
+.ghost {
+  background:
+    linear-gradient(
+      90deg,
+      transparent 38px,
+      var(--margin) 38px 39px,
+      transparent 39px 42px,
+      var(--margin) 42px 43px,
+      transparent 43px
+    ),
+    repeating-linear-gradient(var(--page) 0 33px, var(--rule) 33px 34px);
+}
+#card {
+  position: relative;
+  min-height: 232px;
+}
+.face,
+.sum {
+  padding: 34px 24px 24px 66px;
+}
+.face {
+  position: relative;
+}
+.face p,
+.sum p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 34px;
+}
+.face .id {
+  font:
+    500 clamp(52px, 13vw, 76px) / 68px "Plex Mono",
+    monospace;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+}
+.past {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 30px;
+  font-size: 14px;
+  color: var(--soft);
+}
+.past > span:first-child {
+  white-space: nowrap;
+  margin-right: 6px;
+}
+.past .present {
+  background: var(--present-bg);
+}
+.ghost {
+  position: absolute;
+  inset: 0;
+  animation: slip 0.5s cubic-bezier(0.6, 0, 0.85, 0.35) 0.13s both;
+}
+@keyframes slip {
+  to {
+    transform: translateX(-104%) rotate(-3deg);
+  }
+}
+.stamp {
+  position: absolute;
+  right: 26px;
+  top: 104px;
+  padding: 4px 16px 6px;
+  border: 4px solid currentColor;
+  border-radius: 8px;
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  transform: rotate(-7deg);
+  animation: stamp 0.16s var(--ease) both;
+}
+.stamp.present {
+  color: var(--present);
+}
+.stamp.late {
+  color: var(--late);
+}
+.stamp.absent {
+  color: var(--absent);
+}
+@keyframes stamp {
+  from {
+    transform: rotate(-1deg) scale(1.8);
+    opacity: 0;
+  }
+}
+.big {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--rule-strong);
+}
+.big button {
+  flex-direction: column;
+  gap: 0;
+  height: 112px;
+  border: 0;
+  border-left: 1px solid var(--rule);
+  border-radius: 0;
+  font-size: 15px;
+}
+.big button:first-child {
+  border-left: 0;
+}
+.big b {
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+.big button:focus-visible {
+  outline-offset: -4px;
+}
+.big .present {
+  background: var(--present-bg);
+}
+.big .late {
+  background: var(--late-bg);
+  color: var(--late);
+}
+.big .absent {
+  background: var(--absent-bg);
+  color: var(--absent);
+}
+.big [aria-pressed="true"] {
+  box-shadow: inset 0 -6px currentColor;
+}
+#line {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 14px 24px;
+  background: var(--side);
+  border-top: 1px solid var(--rule);
+}
+#line button {
+  width: 36px;
+  min-height: 36px;
+  padding: 0;
+  font-weight: 600;
+}
+#line .late {
+  background: var(--late-bg);
+  color: var(--late);
+}
+#line .absent {
+  background: var(--absent-bg);
+  color: var(--absent);
+}
+#line .present {
+  background: var(--present-bg);
+}
+#line [aria-current] {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.over #card {
+  background: var(--page);
+}
+.sum {
+  padding: 26px 24px 20px;
+}
+.sum .id {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.tally {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+}
+.tally b {
+  font-size: 22px;
+}
+.tally .late {
+  color: var(--late);
+}
+.tally .absent {
+  color: var(--absent);
+}
+.sum label {
+  margin: 14px 0 0;
+}
+.sum textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 13px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r);
+  font:
+    500 14px/1.6 "Plex Mono",
+    monospace;
+  color: inherit;
+  resize: none;
+}
+.sum .end {
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
 /* smaller screens */
 @media (max-width: 1120px) {
   .book .other {
@@ -822,7 +1070,7 @@ dialog select {
   .top {
     gap: 8px;
   }
-  .primary i,
+  #new i,
   #csv span,
   a.quiet[href$="campus-os"] {
     display: none;
@@ -864,7 +1112,17 @@ dialog select {
     flex: 1;
   }
   .bulk button {
-    flex: 1;
+    flex: 1 1 auto;
+    padding: 0 8px;
+  }
+  .bulk .primary {
+    order: -1;
+  }
+  .big button {
+    height: 132px;
+  }
+  #line button {
+    min-height: 40px;
   }
   .book .who {
     width: 31%;

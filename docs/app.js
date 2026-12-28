@@ -188,6 +188,7 @@ function render() {
       ? `${blank} of ${rows.length} still unmarked`
       : `All ${rows.length} marked`;
   $("all").disabled = !blank || archived();
+  $("call").disabled = !rows.length || archived();
   $("undo").hidden = !bulk;
   $("csv").disabled = !rows.length;
 
@@ -263,8 +264,9 @@ function detail(r) {
         marked.length
           ? `<p>Attended ${seen} of the last ${marked.length} marked ${marked.length === 1 ? "day" : "days"}</p><ol class="trail">${marked
               .map(
-                (d) =>
-                  `<li>${tag(mark(r, d))}<small>${say(d, { day: "numeric", month: "short" })}</small></li>`,
+                (d, i) =>
+                  // The month once is enough, so the dates fit in a narrow panel.
+                  `<li>${tag(mark(r, d))}<small title="${say(d, { day: "numeric", month: "long" })}">${say(d, i && d.slice(0, 7) === marked[i - 1].slice(0, 7) ? { day: "numeric" } : { day: "numeric", month: "short" })}</small></li>`,
               )
               .join("")}</ol>`
           : "<p>No marks up to this date.</p>"
@@ -408,6 +410,165 @@ $("undo").onclick = () => {
   save();
   render();
   $("all").focus();
+};
+
+/* ---------- roll call: one student at a time, made for a phone ---------- */
+let roll = null; // { ids, now, before } while the roll is open
+let sound = false;
+let audio;
+// A rubber stamp on paper, made here, so no file is loaded.
+function thud(value) {
+  if (!sound) return;
+  try {
+    audio ??= new AudioContext();
+    audio.resume();
+    const t = audio.currentTime;
+    const o = audio.createOscillator();
+    const g = audio.createGain();
+    o.frequency.setValueAtTime({ P: 210, L: 170, A: 120 }[value] || 210, t);
+    o.frequency.exponentialRampToValueAtTime(55, t + 0.09);
+    g.gain.setValueAtTime(0.32, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.13);
+    o.connect(g).connect(audio.destination);
+    o.start(t);
+    o.stop(t + 0.14);
+  } catch {}
+}
+const rollList = () =>
+  roll.ids.map((id) => records.find((r) => r.id === id)).filter(Boolean);
+// The first student without a mark, looking from here to the end and then again from the top.
+function nextBlank(from) {
+  const list = rollList();
+  for (let k = 0; k < list.length; k++) {
+    const i = (from + k) % list.length;
+    if (mark(list[i]) === BLANK) return i;
+  }
+  return -1;
+}
+const trail = (r) =>
+  Object.keys(r.attendance)
+    .filter((d) => d < day() && mark(r, d) !== BLANK)
+    .sort()
+    .slice(-6)
+    .map((d) => tag(mark(r, d)))
+    .join("");
+const face = (r) =>
+  `<p class="id">${r.id}</p><p>${r.program}</p><div class="past">${trail(r) ? `<span>Last days</span>${trail(r)}` : "<span>No earlier marks</span>"}</div>`;
+
+function drawRoll(ghost) {
+  const list = rollList();
+  const r = list[roll.now];
+  $("big").hidden = !r;
+  $("roll").classList.toggle("over", !r);
+  const gone = ghost
+    ? `<div class="face ghost" aria-hidden="true">${face(ghost.r)}<b class="stamp ${MARKS[ghost.k].toLowerCase()}">${MARKS[ghost.k]}</b></div>`
+    : "";
+  $("card").innerHTML =
+    (r
+      ? `<div class="face" aria-live="polite">${face(r)}</div>`
+      : rollEnd(list)) + gone;
+  $("card")
+    .querySelector(".ghost")
+    ?.addEventListener("animationend", (e) => {
+      if (e.target.classList.contains("ghost")) e.target.remove();
+    });
+  $("line").innerHTML = list
+    .map((x, i) => {
+      const m = mark(x);
+      return `<li><button data-go="${i}" class="${m === BLANK ? "" : m.toLowerCase()}" ${i === roll.now ? 'aria-current="true"' : ""} aria-label="${x.id}, ${m}">${letter(m) || "·"}</button></li>`;
+    })
+    .join("");
+  for (const b of $("big").children)
+    b.setAttribute("aria-pressed", !!r && mark(r) === MARKS[b.dataset.roll]);
+  if (!r) wireEnd();
+}
+function rollNote(list) {
+  const named = (m) =>
+    list
+      .filter((r) => mark(r) === m)
+      .map((r) => r.id)
+      .join(", ") || "none";
+  return `Attendance, ${say(day(), { weekday: "long", day: "numeric", month: "long", year: "numeric" })}\nAbsent: ${named(MARKS.A)}\nLate: ${named(MARKS.L)}\nPresent: ${list.filter((r) => mark(r) === MARKS.P).length} of ${list.length}`;
+}
+const rollEnd = (list) => {
+  const n = (m) => list.filter((r) => mark(r) === m).length;
+  return `<div class="sum" role="status"><p class="id">The roll is complete</p>
+    <p class="tally"><span class="present"><b>${n(MARKS.P)}</b> present</span><span class="late"><b>${n(MARKS.L)}</b> late</span><span class="absent"><b>${n(MARKS.A)}</b> absent</span></p>
+    <label>Note for the office<textarea id="note" readonly rows="4">${esc(rollNote(list))}</textarea></label>
+    <div class="end"><button id="unroll">Undo this roll</button><button id="copynote">Copy the note</button><button id="closeroll" class="primary">Done</button></div></div>`;
+};
+function wireEnd() {
+  $("closeroll").onclick = () => $("roll").close();
+  $("copynote").onclick = async () => {
+    try {
+      await navigator.clipboard.writeText($("note").value);
+      $("copynote").textContent = "Copied";
+    } catch {
+      $("note").select();
+      $("copynote").textContent = "Press Ctrl+C to copy";
+    }
+  };
+  $("unroll").onclick = () => {
+    restore(roll.before);
+    $("roll").close();
+    toast("The marks are back as they were");
+  };
+  $("closeroll").focus();
+}
+function stampRoll(k) {
+  const r = rollList()[roll.now];
+  if (!r) return;
+  r.attendance[day()] = MARKS[k];
+  selected = r.id;
+  bulk = null;
+  save();
+  render();
+  thud(k);
+  roll.now = nextBlank(roll.now + 1);
+  drawRoll({ r, k });
+}
+$("call").onclick = () => {
+  roll = { ids: rowsNow().map((r) => r.id), now: 0, before: copy() };
+  // Everybody has a mark already: start again from the first student, to check.
+  roll.now = Math.max(0, nextBlank(0));
+  $("rollTitle").textContent = say(day(), {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  });
+  $("roll").showModal();
+  drawRoll();
+  $("big").firstElementChild.focus();
+};
+$("big").onclick = (e) => {
+  const k = e.target.closest("[data-roll]")?.dataset.roll;
+  if (k) stampRoll(k);
+};
+$("line").onclick = (e) => {
+  const i = e.target.closest("[data-go]")?.dataset.go;
+  if (i === undefined) return;
+  roll.now = +i;
+  drawRoll();
+  $("big").firstElementChild.focus();
+};
+$("roll").addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || !rollList()[roll.now]) return;
+  const k = e.key.toUpperCase();
+  const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+  if (k in MARKS) stampRoll(k);
+  else if (step && rollList()[roll.now + step]) {
+    roll.now += step;
+    drawRoll();
+  } else return;
+  e.preventDefault();
+});
+$("roll").addEventListener("close", () => $("call").focus());
+$("stop").onclick = () => $("roll").close();
+$("sound").onclick = () => {
+  sound = !sound;
+  $("sound").textContent = sound ? "Sound on" : "Sound off";
+  $("sound").setAttribute("aria-pressed", sound);
+  thud("P");
 };
 
 $("new").onclick = () => $("enroll").showModal();
